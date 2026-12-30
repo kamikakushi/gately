@@ -1595,6 +1595,17 @@
         },
         "type": "object"
       },
+      "geoip.ASNResult": {
+        "properties": {
+          "number": {
+            "type": "integer"
+          },
+          "org": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
       "geoip.Info": {
         "properties": {
           "buildTime": {
@@ -7888,6 +7899,23 @@
               "type": "string"
             },
             "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "webservice.asnSearchResult": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/geoip.ASNResult"
+            },
+            "type": "array"
+          },
+          "loaded": {
+            "type": "boolean"
+          },
+          "total": {
+            "type": "integer"
           }
         },
         "type": "object"
@@ -72318,6 +72346,64 @@
           "Web 服務"
         ],
         "x-required-scope": "webservice:write",
+        "x-token-allowed": true
+      }
+    },
+    "/api/webservice/geoip/asn/search": {
+      "get": {
+        "description": "所需權限：`webservice:read`。",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/webservice.asnSearchResult"
+                }
+              }
+            },
+            "description": "成功"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "請求參數錯誤"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "權杖無效、已過期或未登入"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            },
+            "description": "權杖缺少所需權限"
+          }
+        },
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "summary": "檢索已載入 ASN 資料庫中的全部編號與組織名（?q=關鍵字\u0026ids=編號清單\u0026limit=50）",
+        "tags": [
+          "Web 服務"
+        ],
+        "x-required-scope": "webservice:read",
         "x-token-allowed": true
       }
     },

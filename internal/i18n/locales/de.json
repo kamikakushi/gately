@@ -2962,6 +2962,7 @@
   "检查页面的安全性与可用性并生成预览，不保存": "Prüft Sicherheit und Verwendbarkeit einer Seite und erzeugt eine Vorschau, ohne zu speichern",
   "检测到大量登录失败，来自陌生地址的登录暂时受限，请稍后再试，或改用常用网络登录": "Viele Anmeldefehler erkannt; die Anmeldung von unbekannten Adressen ist vorübergehend eingeschränkt. Versuchen Sie es später erneut oder melden Sie sich über ein vertrautes Netzwerk an",
   "检测失败": "Prüfung fehlgeschlagen",
+  "检索已加载 ASN 数据库中的全部编号与组织名（?q=关键词\u0026ids=编号列表\u0026limit=50）": "Alle ASN-Nummern und Organisationen in der geladenen ASN-Datenbank durchsuchen (?q=Suchbegriff\u0026ids=Liste\u0026limit=50)",
   "模块 %s 初始化失败: %w": "Initialisierung des Moduls %s fehlgeschlagen: %w",
   "模块 %s 迁移配置失败: %w": "Modul %s konnte seine Konfiguration nicht migrieren: %w",
   "模块 ID 冲突: %s": "Modul-ID-Konflikt: %s",

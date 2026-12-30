@@ -602,6 +602,7 @@ Wildcard-Schreibweise: `*:read` bedeutet Lesezugriff auf alle Module, `*:write` 
 | POST | `/api/webservice/geoip/download` | `webservice:write` | GeoIP-Datenbank (.mmdb) von einer Adresse herunterladen |
 | DELETE | `/api/webservice/geoip` | `webservice:write` | GeoIP-Datenbank entfernen |
 | GET | `/api/webservice/geoip/asn` | `webservice:read` | ASN-Datenbankstatus |
+| GET | `/api/webservice/geoip/asn/search` | `webservice:read` | Alle ASN-Nummern und Organisationen in der geladenen ASN-Datenbank durchsuchen (?q=Suchbegriff&ids=Liste&limit=50) |
 | POST | `/api/webservice/geoip/asn/upload` | `webservice:write` | ASN-Datenbank hochladen (multipart-Feld file, .mmdb) |
 | POST | `/api/webservice/geoip/asn/download` | `webservice:write` | ASN-Datenbank (.mmdb) von URL herunterladen |
 | DELETE | `/api/webservice/geoip/asn` | `webservice:write` | ASN-Datenbank entfernen |
@@ -2057,6 +2058,13 @@ Wildcard-Schreibweise: `*:read` bedeutet Lesezugriff auf alle Module, `*:write` 
 | --- | --- |
 | `clients` | Map von `frp.ClientStatus` |
 | `servers` | Map von `frp.ServerSummary` |
+
+### geoip.ASNResult
+
+| Feld | Typ |
+| --- | --- |
+| `number` | integer |
+| `org` | string |
 
 ### geoip.Info
 
@@ -4599,6 +4607,14 @@ Wildcard-Schreibweise: `*:read` bedeutet Lesezugriff auf alle Module, `*:write` 
 | `selfServicePassword` | boolean |
 | `sites` | Array von `webservice.UserSite` |
 | `ssoDomains` | Array von string |
+
+### webservice.asnSearchResult
+
+| Feld | Typ |
+| --- | --- |
+| `items` | Array von `geoip.ASNResult` |
+| `loaded` | boolean |
+| `total` | integer |
 
 ### webservice.banRequest
 

@@ -2962,6 +2962,7 @@
   "检查页面的安全性与可用性并生成预览，不保存": "Check a page for safety and usability and generate a preview without saving",
   "检测到大量登录失败，来自陌生地址的登录暂时受限，请稍后再试，或改用常用网络登录": "Many failed sign-ins detected. Sign-ins from unfamiliar addresses are temporarily limited; try again later or sign in from a network you normally use",
   "检测失败": "Detection failed",
+  "检索已加载 ASN 数据库中的全部编号与组织名（?q=关键词\u0026ids=编号列表\u0026limit=50）": "Search all ASN numbers and organizations in the loaded ASN database (?q=keyword\u0026ids=list\u0026limit=50)",
   "模块 %s 初始化失败: %w": "Module %s failed to initialize: %w",
   "模块 %s 迁移配置失败: %w": "Module %s failed to migrate its configuration: %w",
   "模块 ID 冲突: %s": "Module ID conflict: %s",
