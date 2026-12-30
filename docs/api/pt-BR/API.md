@@ -602,6 +602,7 @@ Curingas: `*:read` significa somente leitura em todos os módulos; `*:write` ou 
 | POST | `/api/webservice/geoip/download` | `webservice:write` | Baixar o banco de dados GeoIP (.mmdb) a partir de um endereço |
 | DELETE | `/api/webservice/geoip` | `webservice:write` | Remover banco de dados GeoIP |
 | GET | `/api/webservice/geoip/asn` | `webservice:read` | Status do banco de dados ASN |
+| GET | `/api/webservice/geoip/asn/search` | `webservice:read` | Pesquisar todos os números ASN e organizações no banco ASN carregado (?q=termo&ids=lista&limit=50) |
 | POST | `/api/webservice/geoip/asn/upload` | `webservice:write` | Enviar banco de dados ASN (campo multipart file, .mmdb) |
 | POST | `/api/webservice/geoip/asn/download` | `webservice:write` | Baixar banco de dados ASN (.mmdb) de uma URL |
 | DELETE | `/api/webservice/geoip/asn` | `webservice:write` | Remover banco de dados ASN |
@@ -2058,6 +2059,13 @@ Curingas: `*:read` significa somente leitura em todos os módulos; `*:write` ou 
 | --- | --- |
 | `clients` | Mapa de `frp.ClientStatus` |
 | `servers` | Mapa de `frp.ServerSummary` |
+
+### geoip.ASNResult
+
+| Campo | Tipo |
+| --- | --- |
+| `number` | integer |
+| `org` | string |
 
 ### geoip.Info
 
@@ -4629,6 +4637,14 @@ Curingas: `*:read` significa somente leitura em todos os módulos; `*:write` ou 
 | `selfServicePassword` | boolean |
 | `sites` | Array de `webservice.UserSite` |
 | `ssoDomains` | Array de string |
+
+### webservice.asnSearchResult
+
+| Campo | Tipo |
+| --- | --- |
+| `items` | Array de `geoip.ASNResult` |
+| `loaded` | boolean |
+| `total` | integer |
 
 ### webservice.banRequest
 

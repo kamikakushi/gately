@@ -602,6 +602,7 @@ curl -X POST -H "Authorization: Bearer gtl_xxxx" http://localhost:16680/api/ddns
 | POST | `/api/webservice/geoip/download` | `webservice:write` | 주소에서 GeoIP 데이터베이스(.mmdb) 다운로드 |
 | DELETE | `/api/webservice/geoip` | `webservice:write` | GeoIP 데이터베이스 제거 |
 | GET | `/api/webservice/geoip/asn` | `webservice:read` | ASN 데이터베이스 상태 |
+| GET | `/api/webservice/geoip/asn/search` | `webservice:read` | 로드된 ASN 데이터베이스의 모든 번호와 조직 검색 (?q=키워드&ids=목록&limit=50) |
 | POST | `/api/webservice/geoip/asn/upload` | `webservice:write` | ASN 데이터베이스 업로드 (multipart 필드 file, .mmdb) |
 | POST | `/api/webservice/geoip/asn/download` | `webservice:write` | URL에서 ASN 데이터베이스(.mmdb) 다운로드 |
 | DELETE | `/api/webservice/geoip/asn` | `webservice:write` | ASN 데이터베이스 제거 |
@@ -2058,6 +2059,13 @@ curl -X POST -H "Authorization: Bearer gtl_xxxx" http://localhost:16680/api/ddns
 | --- | --- |
 | `clients` | Map of `frp.ClientStatus` |
 | `servers` | Map of `frp.ServerSummary` |
+
+### geoip.ASNResult
+
+| 필드 | 타입 |
+| --- | --- |
+| `number` | integer |
+| `org` | string |
 
 ### geoip.Info
 
@@ -4629,6 +4637,14 @@ curl -X POST -H "Authorization: Bearer gtl_xxxx" http://localhost:16680/api/ddns
 | `selfServicePassword` | boolean |
 | `sites` | Array of `webservice.UserSite` |
 | `ssoDomains` | Array of string |
+
+### webservice.asnSearchResult
+
+| 필드 | 타입 |
+| --- | --- |
+| `items` | Array of `geoip.ASNResult` |
+| `loaded` | boolean |
+| `total` | integer |
 
 ### webservice.banRequest
 

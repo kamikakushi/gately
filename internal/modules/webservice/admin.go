@@ -5,6 +5,7 @@ import (
 	"net/netip"
 	"os"
 	"path/filepath"
+	"strconv"
 	"strings"
 	"time"
 
@@ -197,4 +198,49 @@ func (m *Module) handleASNGeoIPDelete(w http.ResponseWriter, _ *http.Request) {
 	geoip.DefaultASN.Close()
 	_ = os.Remove(m.asnGeoipPath())
 	httpx.OK(w, geoip.DefaultASN.Info())
+}
+
+// asnSearchResult 是 ASN 检索接口的响应体。
+type asnSearchResult struct {
+	Loaded bool              `json:"loaded"`
+	Total  int               `json:"total"`
+	Items  []geoip.ASNResult `json:"items"`
+}
+
+func (m *Module) handleASNGeoIPSearch(w http.ResponseWriter, r *http.Request) {
+	info := geoip.DefaultASN.Info()
+	if !info.Loaded {
+		httpx.OK(w, asnSearchResult{Loaded: false, Total: 0, Items: []geoip.ASNResult{}})
+		return
+	}
+	if idsParam := strings.TrimSpace(r.URL.Query().Get("ids")); idsParam != "" {
+		parts := strings.Split(idsParam, ",")
+		ids := make([]uint32, 0, len(parts))
+		for _, p := range parts {
+			s := strings.TrimPrefix(strings.ToUpper(strings.TrimSpace(p)), "AS")
+			if n, err := strconv.ParseUint(s, 10, 32); err == nil && n > 0 {
+				ids = append(ids, uint32(n))
+			}
+			if len(ids) >= 200 {
+				break
+			}
+		}
+		items := geoip.DefaultASN.Resolve(ids)
+		if items == nil {
+			items = []geoip.ASNResult{}
+		}
+		httpx.OK(w, asnSearchResult{Loaded: true, Total: geoip.DefaultASN.Count(), Items: items})
+		return
+	}
+	limit := 50
+	if l := strings.TrimSpace(r.URL.Query().Get("limit")); l != "" {
+		if v, err := strconv.Atoi(l); err == nil && v > 0 {
+			limit = v
+		}
+	}
+	items, total := geoip.DefaultASN.Search(r.URL.Query().Get("q"), limit)
+	if items == nil {
+		items = []geoip.ASNResult{}
+	}
+	httpx.OK(w, asnSearchResult{Loaded: true, Total: total, Items: items})
 }

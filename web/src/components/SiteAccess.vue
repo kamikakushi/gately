@@ -78,6 +78,9 @@
           v-model="selectedASNs"
           multiple
           filterable
+          remote
+          :remote-method="searchASNs"
+          :loading="asnSearching"
           allow-create
           default-first-option
           :reserve-keyword="false"
@@ -113,7 +116,7 @@
 </template>
 
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { Copy, Plus, Trash2 } from 'lucide-vue-next'
 import { api } from '../api'
@@ -159,6 +162,11 @@ const props = withDefaults(defineProps<{ tls: boolean; port: number; ipLists?: {
 const site = defineModel<AccessFields>('site', { required: true })
 const geoLoaded = ref(true)
 const asnLoaded = ref(true)
+const asnSearching = ref(false)
+// 从已加载的 asn.mmdb 实时检索结果与已选编号的组织名缓存
+const asnRemoteItems = ref<{ number: number; org: string }[]>([])
+const asnResolvedMap = ref<Record<string, string>>({})
+let asnSearchTimer: ReturnType<typeof setTimeout> | undefined
 
 const selectedCountries = computed({
   get: () => (site.value.countries ?? []).map((c) => c.trim().toUpperCase()).filter(Boolean),
@@ -206,15 +214,89 @@ const selectedASNs = computed({
 
 const asnOptions = computed(() => {
   const map = new Map<string, string>()
-  for (const p of COMMON_ASN_PRESETS) {
-    map.set(String(p.number), `AS${p.number} · ${p.org}`)
+  // 有远端全库搜索结果时优先展示；否则用常用预设兜底
+  if (asnRemoteItems.value.length > 0) {
+    for (const p of asnRemoteItems.value) {
+      map.set(String(p.number), p.org ? `AS${p.number} · ${p.org}` : `AS${p.number}`)
+    }
+  } else {
+    for (const p of COMMON_ASN_PRESETS) {
+      const org = asnResolvedMap.value[String(p.number)] || p.org
+      map.set(String(p.number), `AS${p.number} · ${org}`)
+    }
   }
   for (const s of selectedASNs.value) {
     if (!map.has(s)) {
-      map.set(s, `AS${s}`)
+      const org = asnResolvedMap.value[s]
+      map.set(s, org ? `AS${s} · ${org}` : `AS${s}`)
     }
   }
   return [...map.entries()].map(([value, label]) => ({ value, label }))
+})
+
+interface ASNSearchResp {
+  loaded: boolean
+  total: number
+  items: { number: number; org: string }[]
+}
+
+async function resolveSelectedASNs(ids: string[]) {
+  if (!asnLoaded.value || ids.length === 0) {
+    return
+  }
+  const missing = ids.filter((id) => !asnResolvedMap.value[id])
+  if (missing.length === 0) {
+    return
+  }
+  try {
+    const res = await api.get<ASNSearchResp>(`/api/webservice/geoip/asn/search?ids=${encodeURIComponent(missing.join(','))}`)
+    if (res.loaded && res.items?.length) {
+      const next = { ...asnResolvedMap.value }
+      for (const it of res.items) {
+        if (it.org) {
+          next[String(it.number)] = it.org
+        }
+      }
+      asnResolvedMap.value = next
+    }
+  } catch {
+    // 忽略回显解析失败，保留 AS 编号
+  }
+}
+
+function searchASNs(query: string) {
+  if (asnSearchTimer) {
+    clearTimeout(asnSearchTimer)
+  }
+  const q = query.trim()
+  if (!asnLoaded.value || !q) {
+    asnRemoteItems.value = []
+    return
+  }
+  asnSearchTimer = setTimeout(async () => {
+    asnSearching.value = true
+    try {
+      const res = await api.get<ASNSearchResp>(`/api/webservice/geoip/asn/search?q=${encodeURIComponent(q)}&limit=50`)
+      asnRemoteItems.value = res.items ?? []
+      if (res.items?.length) {
+        const next = { ...asnResolvedMap.value }
+        for (const it of res.items) {
+          if (it.org) {
+            next[String(it.number)] = it.org
+          }
+        }
+        asnResolvedMap.value = next
+      }
+    } catch {
+      asnRemoteItems.value = []
+    } finally {
+      asnSearching.value = false
+    }
+  }, 150)
+}
+
+watch(selectedASNs, (ids) => {
+  void resolveSelectedASNs(ids)
 })
 
 onMounted(async () => {
@@ -225,6 +307,10 @@ onMounted(async () => {
   }
   try {
     asnLoaded.value = (await api.get<{ loaded: boolean }>('/api/webservice/geoip/asn')).loaded
+    if (asnLoaded.value) {
+      const seed = [...new Set([...selectedASNs.value, ...COMMON_ASN_PRESETS.map((p) => String(p.number))])]
+      await resolveSelectedASNs(seed)
+    }
   } catch {
     asnLoaded.value = false
   }

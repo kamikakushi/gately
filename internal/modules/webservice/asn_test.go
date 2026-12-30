@@ -108,4 +108,18 @@ func TestASNFilterValidationAndPermits(t *testing.T) {
 	if !deny.asnAllowed(netip.MustParseAddr("203.0.113.10")) {
 		t.Fatal("黑名单模式下未收录地址应放行")
 	}
+
+	// 验证全量索引检索与精确编号解析
+	items, total := geoip.DefaultASN.Search("google", 10)
+	if total != 2 || len(items) != 1 || items[0].Number != 15169 {
+		t.Fatalf("按组织名检索 ASN 失败: total=%d items=%+v", total, items)
+	}
+	byPrefix, _ := geoip.DefaultASN.Search("AS133", 10)
+	if len(byPrefix) != 1 || byPrefix[0].Number != 13335 {
+		t.Fatalf("按 AS 编号前缀检索失败: %+v", byPrefix)
+	}
+	resolved := geoip.DefaultASN.Resolve([]uint32{13335, 99999})
+	if len(resolved) != 1 || resolved[0].Org != "CLOUDFLARENET" {
+		t.Fatalf("按编号解析 ASN 组织名失败: %+v", resolved)
+	}
 }
