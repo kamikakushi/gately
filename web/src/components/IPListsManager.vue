@@ -40,6 +40,10 @@
         <el-form-item :label="t('common.name')" required><el-input v-model="editing.name" :placeholder="t('ipLists.namePlaceholder')" /></el-form-item>
         <el-form-item :label="t('ipLists.url')" required>
           <el-input v-model="editing.url" class="mono" placeholder="https://metowolf.github.io/iplist/data/cncity/440000.txt" />
+          <div class="preset-row">
+            <span class="meta">{{ t('ipLists.presets') }}</span>
+            <el-button v-for="p in COMMON_IP_LIST_PRESETS" :key="p.url" size="small" plain @click="applyPreset(p)">{{ p.name }}</el-button>
+          </div>
           <div class="form-help">{{ t('ipLists.urlHelp') }}</div>
         </el-form-item>
         <el-form-item :label="t('ipLists.proxy')">
@@ -71,6 +75,7 @@ import CopyHint from './CopyHint.vue'
 import { createItem, uniqueName, type CopySource } from '../copyDraft'
 import { useFormLayout } from '../composables/useIsMobile'
 import { usePolling } from '../composables/usePolling'
+import { COMMON_IP_LIST_PRESETS, type IPListPreset } from '../geoPresets'
 import ProxyInput from './ProxyInput.vue'
 
 // IPList 对应 /api/webservice/iplists 的条目：按地址订阅、定时刷新的 IP 列表
@@ -120,6 +125,16 @@ function usedByLabel(s: string) {
 
 function empty(): IPList {
   return { name: '', enable: true, url: '', refreshHours: 24, proxy: '', remark: '' }
+}
+
+function applyPreset(p: IPListPreset) {
+  if (!editing.value.name.trim()) {
+    editing.value.name = p.name
+  }
+  editing.value.url = p.url
+  if (!editing.value.remark.trim()) {
+    editing.value.remark = p.remark
+  }
 }
 
 // statusOf 计算列表状态：停用、下载中、已载入或下载失败
@@ -262,5 +277,12 @@ onMounted(() => {
   font-size: 12px;
   color: var(--el-color-danger);
   word-break: break-all;
+}
+.preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--g-space-2);
+  align-items: center;
+  margin-top: var(--g-space-2);
 }
 </style>

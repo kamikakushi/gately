@@ -601,6 +601,10 @@ curl -X POST -H "Authorization: Bearer gtl_xxxx" http://localhost:16680/api/ddns
 | POST | `/api/webservice/geoip/upload` | `webservice:write` | 上传 GeoIP 数据库（multipart 字段 file，.mmdb） |
 | POST | `/api/webservice/geoip/download` | `webservice:write` | 从地址下载 GeoIP 数据库（.mmdb） |
 | DELETE | `/api/webservice/geoip` | `webservice:write` | 移除 GeoIP 数据库 |
+| GET | `/api/webservice/geoip/asn` | `webservice:read` | ASN 数据库状态 |
+| POST | `/api/webservice/geoip/asn/upload` | `webservice:write` | 上传 ASN 数据库（multipart 字段 file，.mmdb） |
+| POST | `/api/webservice/geoip/asn/download` | `webservice:write` | 从地址下载 ASN 数据库（.mmdb） |
+| DELETE | `/api/webservice/geoip/asn` | `webservice:write` | 移除 ASN 数据库 |
 
 ## 入侵防护
 
@@ -4223,6 +4227,8 @@ curl -X POST -H "Authorization: Bearer gtl_xxxx" http://localhost:16680/api/ddns
 | --- | --- |
 | `accessLog` | boolean |
 | `adminPass` | boolean |
+| `asnMode` | string |
+| `asns` | 数组 of integer |
 | `authOptional` | boolean |
 | `basicAuth` | boolean |
 | `cache` | `webservice.CacheConfig` |

@@ -601,6 +601,10 @@ Wildcards: `*:read` means read-only access to all modules; `*:write` or `*` mean
 | POST | `/api/webservice/geoip/upload` | `webservice:write` | Upload a GeoIP database (multipart field file, .mmdb) |
 | POST | `/api/webservice/geoip/download` | `webservice:write` | Download a GeoIP database (.mmdb) from a URL |
 | DELETE | `/api/webservice/geoip` | `webservice:write` | Remove the GeoIP database |
+| GET | `/api/webservice/geoip/asn` | `webservice:read` | ASN database status |
+| POST | `/api/webservice/geoip/asn/upload` | `webservice:write` | Upload an ASN database (multipart field file, .mmdb) |
+| POST | `/api/webservice/geoip/asn/download` | `webservice:write` | Download an ASN database (.mmdb) from a URL |
+| DELETE | `/api/webservice/geoip/asn` | `webservice:write` | Remove ASN database |
 
 ## Intrusion Prevention
 
@@ -4223,6 +4227,8 @@ Wildcards: `*:read` means read-only access to all modules; `*:write` or `*` mean
 | --- | --- |
 | `accessLog` | boolean |
 | `adminPass` | boolean |
+| `asnMode` | string |
+| `asns` | Array of integer |
 | `authOptional` | boolean |
 | `basicAuth` | boolean |
 | `cache` | `webservice.CacheConfig` |

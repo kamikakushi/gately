@@ -601,6 +601,10 @@ Wildcard-Schreibweise: `*:read` bedeutet Lesezugriff auf alle Module, `*:write` 
 | POST | `/api/webservice/geoip/upload` | `webservice:write` | GeoIP-Datenbank hochladen (multipart-Feld file, .mmdb) |
 | POST | `/api/webservice/geoip/download` | `webservice:write` | GeoIP-Datenbank (.mmdb) von einer Adresse herunterladen |
 | DELETE | `/api/webservice/geoip` | `webservice:write` | GeoIP-Datenbank entfernen |
+| GET | `/api/webservice/geoip/asn` | `webservice:read` | ASN-Datenbankstatus |
+| POST | `/api/webservice/geoip/asn/upload` | `webservice:write` | ASN-Datenbank hochladen (multipart-Feld file, .mmdb) |
+| POST | `/api/webservice/geoip/asn/download` | `webservice:write` | ASN-Datenbank (.mmdb) von URL herunterladen |
+| DELETE | `/api/webservice/geoip/asn` | `webservice:write` | ASN-Datenbank entfernen |
 
 ## Einbruchschutz
 
@@ -4223,6 +4227,8 @@ Wildcard-Schreibweise: `*:read` bedeutet Lesezugriff auf alle Module, `*:write` 
 | --- | --- |
 | `accessLog` | boolean |
 | `adminPass` | boolean |
+| `asnMode` | string |
+| `asns` | Array von integer |
 | `authOptional` | boolean |
 | `basicAuth` | boolean |
 | `cache` | `webservice.CacheConfig` |
