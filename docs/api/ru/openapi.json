@@ -5563,6 +5563,38 @@
         },
         "type": "object"
       },
+      "webservice.HeaderCheckRule": {
+        "properties": {
+          "exemptMethods": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "exemptPaths": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "methods": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "path": {
+            "type": "string"
+          },
+          "requiredHeaders": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
       "webservice.HealthCheck": {
         "properties": {
           "enable": {
@@ -6394,6 +6426,41 @@
         },
         "type": "object"
       },
+      "webservice.PreFilter": {
+        "properties": {
+          "action": {
+            "type": "string"
+          },
+          "denyPaths": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "denySubstrings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "denyUserAgents": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "enable": {
+            "type": "boolean"
+          },
+          "headerRules": {
+            "items": {
+              "$ref": "#/components/schemas/webservice.HeaderCheckRule"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
       "webservice.Rate": {
         "properties": {
           "bps": {
@@ -7002,6 +7069,9 @@
           },
           "passAuthCookies": {
             "type": "boolean"
+          },
+          "preFilter": {
+            "$ref": "#/components/schemas/webservice.PreFilter"
           },
           "rateLimit": {
             "$ref": "#/components/schemas/webservice.RateLimit"

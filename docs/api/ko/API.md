@@ -3701,6 +3701,16 @@ curl -X POST -H "Authorization: Bearer gtl_xxxx" http://localhost:16680/api/ddns
 | `loginUrl` | string |
 | `url` | string |
 
+### webservice.HeaderCheckRule
+
+| 필드 | 타입 |
+| --- | --- |
+| `exemptMethods` | Array of string |
+| `exemptPaths` | Array of string |
+| `methods` | Array of string |
+| `path` | string |
+| `requiredHeaders` | Array of string |
+
 ### webservice.HealthCheck
 
 | 필드 | 타입 |
@@ -4032,6 +4042,17 @@ curl -X POST -H "Authorization: Bearer gtl_xxxx" http://localhost:16680/api/ddns
 | `s5xx` | integer |
 | `t` | integer |
 
+### webservice.PreFilter
+
+| 필드 | 타입 |
+| --- | --- |
+| `action` | string |
+| `denyPaths` | Array of string |
+| `denySubstrings` | Array of string |
+| `denyUserAgents` | Array of string |
+| `enable` | boolean |
+| `headerRules` | Array of `webservice.HeaderCheckRule` |
+
 ### webservice.Rate
 
 | 필드 | 타입 |
@@ -4264,6 +4285,7 @@ curl -X POST -H "Authorization: Bearer gtl_xxxx" http://localhost:16680/api/ddns
 | `oauthUsers` | Array of string |
 | `panel` | string |
 | `passAuthCookies` | boolean |
+| `preFilter` | `webservice.PreFilter` |
 | `rateLimit` | `webservice.RateLimit` |
 | `redirectCode` | integer |
 | `redirectTo` | string |
