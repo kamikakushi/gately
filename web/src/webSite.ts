@@ -2,6 +2,7 @@
 // 不依赖 Vue 与界面，便于 node --test 直接测试；文案由调用方传入或在组件中处理。
 import type { BackendTimeouts, CacheSettings, ClientTimeouts, Rewrite } from './components/SiteTraffic.vue'
 import { normalizeRateLimit, type RateLimitSettings } from './siteRateLimit.ts'
+import { cleanPreFilterForSave, emptyPreFilter, normalizePreFilter, type PreFilterSettings } from './sitePreFilter.ts'
 import type { PathRule, ShareLink } from './components/SiteAccess.vue'
 import { emptyKnockGrant, type KnockGrant } from './siteKnock.ts'
 // errorPages.ts 引入了接口封装（运行时依赖浏览器），这里只取类型，默认值与 emptyErrorPage 保持一致
@@ -80,6 +81,7 @@ export interface Site {
   forwardAuth: { url: string; loginUrl: string; loginFromLocation?: boolean; copyHeaders: string[] | null }
   countryMode: string
   countries: string[] | null
+  preFilter: PreFilterSettings
   // denyClose 为 true 时访问控制拒绝的请求直接断开连接（记为 444），不返回 403
   denyClose: boolean
   // knock 为准入的敲门规则 key：来源地址须持有该规则的有效授权才能访问；knockLan 为局域网地址免放行
@@ -318,6 +320,7 @@ export function emptySite(): Site {
     forwardAuth: { url: '', loginUrl: '', loginFromLocation: false, copyHeaders: [] },
     countryMode: '',
     countries: [],
+    preFilter: emptyPreFilter(),
     denyClose: false,
     knock: '',
     knockLan: false,
@@ -469,6 +472,7 @@ export function normalizeSiteDraft(src?: Site | null): Site {
   draft.timeouts = { ...defaults.timeouts, ...(draft.timeouts ?? {}) }
   draft.clientTimeouts = { ...defaults.clientTimeouts, ...(draft.clientTimeouts ?? {}) }
   draft.rateLimit = normalizeRateLimit({ ...defaults.rateLimit, ...(draft.rateLimit ?? {}) })
+  draft.preFilter = normalizePreFilter(draft.preFilter)
   draft.cache = { ...defaults.cache, ...(draft.cache ?? {}) }
   draft.cache.rules = (draft.cache.rules ?? []).map((r) => ({ ...r }))
   const ep: Partial<ErrorPageOptions> = draft.errorPage ?? {}
@@ -551,6 +555,7 @@ export function cleanSiteForSave(s: Site, forwardAuthOn: boolean): Site {
     s.identityHeaders = []
   }
   s.identityHeaders = s.identityHeaders.filter((ih) => ih.header.trim() !== '' && (ih.field === 'user' || after.richIdentityOn))
+  s.preFilter = cleanPreFilterForSave(s.preFilter)
   return s
 }
 
