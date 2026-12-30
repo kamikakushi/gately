@@ -138,3 +138,63 @@ func (m *Module) handleGeoIPDelete(w http.ResponseWriter, _ *http.Request) {
 	_ = os.Remove(m.geoipPath())
 	httpx.OK(w, geoip.Default.Info())
 }
+
+func (m *Module) asnGeoipPath() string {
+	return filepath.Join(m.store.Dir(), "geoip", "asn.mmdb")
+}
+
+func (m *Module) handleASNGeoIPInfo(w http.ResponseWriter, _ *http.Request) {
+	httpx.OK(w, geoip.DefaultASN.Info())
+}
+
+func (m *Module) loadASNGeoIP(w http.ResponseWriter) {
+	if err := geoip.DefaultASN.Load(m.asnGeoipPath()); err != nil {
+		httpx.Error(w, http.StatusBadRequest, "%v", err)
+		return
+	}
+	m.logs.Logger("GeoIP").Infof("已加载 ASN 数据库（%s）", geoip.DefaultASN.Info().Type)
+	httpx.OK(w, geoip.DefaultASN.Info())
+}
+
+func (m *Module) handleASNGeoIPUpload(w http.ResponseWriter, r *http.Request) {
+	r.Body = http.MaxBytesReader(w, r.Body, 257<<20)
+	f, _, err := r.FormFile("file")
+	if err != nil {
+		httpx.Error(w, http.StatusBadRequest, "请上传 .mmdb 文件")
+		return
+	}
+	defer f.Close()
+	if _, err := geoip.Save(m.asnGeoipPath(), f); err != nil {
+		httpx.Error(w, http.StatusBadRequest, "%v", err)
+		return
+	}
+	m.loadASNGeoIP(w)
+}
+
+func (m *Module) handleASNGeoIPDownload(w http.ResponseWriter, r *http.Request) {
+	var req geoipDownload
+	if err := httpx.ReadJSON(r, &req); err != nil {
+		httpx.Error(w, http.StatusBadRequest, "%v", err)
+		return
+	}
+	u := strings.TrimSpace(req.URL)
+	if !strings.HasPrefix(u, "http://") && !strings.HasPrefix(u, "https://") {
+		httpx.Error(w, http.StatusBadRequest, "下载地址需以 http(s):// 开头")
+		return
+	}
+	if err := proxyx.Validate(req.Proxy); err != nil {
+		httpx.Error(w, http.StatusBadRequest, "%v", err)
+		return
+	}
+	if _, err := geoip.Download(proxyx.Client(req.Proxy, 5*time.Minute, false), u, m.asnGeoipPath()); err != nil {
+		httpx.Error(w, http.StatusBadGateway, "%v", err)
+		return
+	}
+	m.loadASNGeoIP(w)
+}
+
+func (m *Module) handleASNGeoIPDelete(w http.ResponseWriter, _ *http.Request) {
+	geoip.DefaultASN.Close()
+	_ = os.Remove(m.asnGeoipPath())
+	httpx.OK(w, geoip.DefaultASN.Info())
+}
