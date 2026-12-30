@@ -691,7 +691,7 @@ func (m *Module) onEvent(e events.Event) {
 	var hit []*jailRunner
 	for _, j := range m.jails {
 		// 停用的规则只是占位（m 为 nil），不参与计数
-		if j.m != nil && j.jail.Source == SourceEvent && j.jail.Target == e.Type {
+		if j.m != nil && j.jail.Source == SourceEvent && j.jail.Target == e.Type && eventMatchesFilter(j.jail.Filter, e) {
 			hit = append(hit, j)
 		}
 	}
@@ -699,6 +699,21 @@ func (m *Module) onEvent(e events.Event) {
 	for _, j := range hit {
 		j.record(a, "", func() string { return e.Message })
 	}
+}
+
+// eventMatchesFilter 判断内部事件是否匹配规则的 Filter（按行子串匹配 reason 或 message）；Filter 为空时匹配全部。
+func eventMatchesFilter(filter string, e events.Event) bool {
+	lines := splitLines(filter)
+	if len(lines) == 0 {
+		return true
+	}
+	reason := e.Fields["reason"]
+	for _, l := range lines {
+		if (reason != "" && strings.Contains(reason, l)) || strings.Contains(e.Message, l) {
+			return true
+		}
+	}
+	return false
 }
 
 // parseAddr 解析 IP 或 host:port 形式的地址。

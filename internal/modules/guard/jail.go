@@ -76,6 +76,8 @@ type Jail struct {
 	AnyStatus bool `json:"anyStatus,omitempty"`
 	// UnknownHost 只用于 Web 路径探测：为 true 时只统计域名未匹配任何站点的请求（默认站点或没有站点）
 	UnknownHost bool `json:"unknownHost,omitempty"`
+	// Observe 为 true 时进入观察模式：命中阈值后只记录日志，不写入封禁表与系统防火墙
+	Observe bool `json:"observe,omitempty"`
 	// Preset 为创建时使用的预设 ID，只用于界面展示
 	Preset string `json:"preset,omitempty"`
 	Remark string `json:"remark"`
@@ -150,6 +152,9 @@ func (j *Jail) Validate() error {
 		if !eventSources[j.Target] {
 			return fmt.Errorf("不支持的事件类型 %q", j.Target)
 		}
+		j.Filter = strings.Join(splitLines(j.Filter), "\n")
+		j.Ignore = strings.Join(splitLines(j.Ignore), "\n")
+		return j.validateCount()
 	case SourceWeb:
 		return j.validateWeb()
 	case SourceTLS:
@@ -375,6 +380,15 @@ func (r *jailRunner) record(a netip.Addr, rid string, line func() string) {
 	if r.jail.Source == SourceWeb {
 		// 带上最后一次请求，便于判断是否误封；路径由访客控制，截断后再写入
 		reason = fmt.Sprintf("%d 秒内路径探测 %d 次，最近一次：%s", r.jail.FindTime, len(list), clipText(line(), 200))
+	}
+	if r.jail.Source == SourceEvent && line != nil {
+		if detail := clipText(line(), 200); detail != "" {
+			reason = fmt.Sprintf("%d 秒内事件 %d 次，最近一次：%s", r.jail.FindTime, len(list), detail)
+		}
+	}
+	if r.jail.Observe {
+		r.m.logs.Logger(r.jail.Name).With(logbuf.Fields{logbuf.FieldObj: r.jail.Key, logbuf.FieldIP: key, logbuf.FieldRID: rid}).Warnf("[观察] %s 达到封禁阈值，未实际封禁（%s）", key, reason)
+		return
 	}
 	r.m.ban(a, r.jail.BanTime, reason, banlist.SourceJailPrefix+r.jail.Key, r.jail.Name, r.jail.Key, rid)
 }
