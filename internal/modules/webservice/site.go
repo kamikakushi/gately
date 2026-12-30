@@ -174,19 +174,29 @@ func setClientPort(h http.Header, ap netip.AddrPort) {
 	}
 }
 
-// reqLog 返回附带本次请求结构化字段（客户端 IP、域名、站点、方法、路径）的写入器，日志页可按这些字段过滤。
+// reqLog 返回附带本次请求结构化字段（客户端 IP、国家/ASN、域名、站点、方法、路径）的写入器，日志页可按这些字段过滤。
 func (h *siteHandler) reqLog(r *http.Request) *logbuf.Logger {
 	// 地址无效（例如经 unix socket 进入）时 String() 会得到 "invalid IP"，留空让 With 忽略该字段
-	ip := ""
+	ip, country, asn, asnOrg := "", "", "", ""
 	if a := clientAddr(r).Addr(); a.IsValid() {
 		ip = a.String()
+		if !geoip.IsLocal(a) {
+			country = geoip.Default.Country(a)
+			if res := geoip.DefaultASN.Lookup(a); res.Number != 0 {
+				asn = "AS" + strconv.FormatUint(uint64(res.Number), 10)
+				asnOrg = res.Org
+			}
+		}
 	}
 	return h.log.With(logbuf.Fields{
-		logbuf.FieldIP:     ip,
-		logbuf.FieldHost:   hostOnly(r.Host),
-		logbuf.FieldSite:   h.site.Name,
-		logbuf.FieldMethod: r.Method,
-		logbuf.FieldPath:   r.URL.Path,
+		logbuf.FieldIP:      ip,
+		logbuf.FieldCountry: country,
+		logbuf.FieldASN:     asn,
+		logbuf.FieldASNOrg:  asnOrg,
+		logbuf.FieldHost:    hostOnly(r.Host),
+		logbuf.FieldSite:    h.site.Name,
+		logbuf.FieldMethod:  r.Method,
+		logbuf.FieldPath:    r.URL.Path,
 		// 同一请求的访问日志、后端错误、WAF 命中与入侵防护记录使用同一个关联 ID
 		logbuf.FieldRID: logbuf.RIDFrom(r.Context()),
 	})
