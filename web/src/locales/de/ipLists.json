@@ -22,5 +22,6 @@
   "statusPending": "Wartet",
   "refreshed": "Aktualisiert, {count} Einträge",
   "proxy": "Download-Proxy",
-  "proxyHelp": "Über einen Proxy herunterladen, wenn die Listen-URL (z. B. GitHub) direkt nicht erreichbar ist. Unterstützt http://, https:// und socks5://."
+  "proxyHelp": "Über einen Proxy herunterladen, wenn die Listen-URL (z. B. GitHub) direkt nicht erreichbar ist. Unterstützt http://, https:// und socks5://.",
+  "presets": "Vorlagen:"
 }

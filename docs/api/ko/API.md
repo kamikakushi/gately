@@ -601,6 +601,10 @@ curl -X POST -H "Authorization: Bearer gtl_xxxx" http://localhost:16680/api/ddns
 | POST | `/api/webservice/geoip/upload` | `webservice:write` | GeoIP 데이터베이스 업로드 (multipart 필드 file, .mmdb) |
 | POST | `/api/webservice/geoip/download` | `webservice:write` | 주소에서 GeoIP 데이터베이스(.mmdb) 다운로드 |
 | DELETE | `/api/webservice/geoip` | `webservice:write` | GeoIP 데이터베이스 제거 |
+| GET | `/api/webservice/geoip/asn` | `webservice:read` | ASN 데이터베이스 상태 |
+| POST | `/api/webservice/geoip/asn/upload` | `webservice:write` | ASN 데이터베이스 업로드 (multipart 필드 file, .mmdb) |
+| POST | `/api/webservice/geoip/asn/download` | `webservice:write` | URL에서 ASN 데이터베이스(.mmdb) 다운로드 |
+| DELETE | `/api/webservice/geoip/asn` | `webservice:write` | ASN 데이터베이스 제거 |
 
 ## 침입 방지
 
@@ -4207,6 +4211,8 @@ curl -X POST -H "Authorization: Bearer gtl_xxxx" http://localhost:16680/api/ddns
 | --- | --- |
 | `accessLog` | boolean |
 | `adminPass` | boolean |
+| `asnMode` | string |
+| `asns` | Array of integer |
 | `authOptional` | boolean |
 | `basicAuth` | boolean |
 | `cache` | `webservice.CacheConfig` |

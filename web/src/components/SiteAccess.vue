@@ -37,11 +37,61 @@
       </el-radio-group>
     </el-form-item>
     <el-form-item v-if="site.countryMode" :label="t('siteAccess.countryCodes')">
-      <ListInput v-model="site.countries" :split="splitCommasOrSpaces" separator=", " class="mono" :placeholder="t('siteAccess.countryCodesPlaceholder')" />
-      <div class="form-help">
-        {{ t('siteAccess.lanAlwaysAllowed') }}
-        <span v-if="geoLoaded">{{ t('siteAccess.geoLoaded') }}</span>
-        <span v-else class="warn">{{ t('siteAccess.geoMissing') }}</span>
+      <div class="rows">
+        <el-select
+          v-model="selectedCountries"
+          multiple
+          filterable
+          allow-create
+          default-first-option
+          :reserve-keyword="false"
+          :placeholder="t('siteAccess.countrySelectPlaceholder')"
+          class="w-full"
+          data-test="country-select"
+        >
+          <el-option v-for="code in countryOptions" :key="code" :label="countryLabel(code, locale)" :value="code" />
+        </el-select>
+        <div class="preset-row">
+          <el-button v-for="g in COUNTRY_QUICK_GROUPS" :key="g.id" size="small" plain @click="applyCountryGroup(g.codes)">
+            {{ t(`siteAccess.countryGroup.${g.id}`) }}
+          </el-button>
+          <el-button v-if="selectedCountries.length" size="small" text @click="selectedCountries = []">{{ t('siteAccess.clearAll') }}</el-button>
+        </div>
+        <div class="form-help">
+          {{ t('siteAccess.lanAlwaysAllowed') }}
+          <span v-if="geoLoaded">{{ t('siteAccess.geoLoaded') }}</span>
+          <span v-else class="warn">{{ t('siteAccess.geoMissing') }}</span>
+        </div>
+      </div>
+    </el-form-item>
+
+    <el-form-item :label="t('siteAccess.asnFilter')">
+      <el-radio-group v-model="site.asnMode" data-test="asn-mode">
+        <el-radio-button value="">{{ t('siteAccess.countryOff') }}</el-radio-button>
+        <el-radio-button value="allow">{{ t('siteAccess.countryAllow') }}</el-radio-button>
+        <el-radio-button value="deny">{{ t('siteAccess.countryDeny') }}</el-radio-button>
+      </el-radio-group>
+    </el-form-item>
+    <el-form-item v-if="site.asnMode" :label="t('siteAccess.asnList')">
+      <div class="rows">
+        <el-select
+          v-model="selectedASNs"
+          multiple
+          filterable
+          allow-create
+          default-first-option
+          :reserve-keyword="false"
+          :placeholder="t('siteAccess.asnSelectPlaceholder')"
+          class="w-full"
+          data-test="asn-select"
+        >
+          <el-option v-for="a in asnOptions" :key="a.value" :label="a.label" :value="a.value" />
+        </el-select>
+        <div class="form-help">
+          {{ t('siteAccess.lanAlwaysAllowed') }}
+          <span v-if="asnLoaded">{{ t('siteAccess.asnLoaded') }}</span>
+          <span v-else class="warn">{{ t('siteAccess.asnMissing') }}</span>
+        </div>
       </div>
     </el-form-item>
 
@@ -63,13 +113,14 @@
 </template>
 
 <script setup lang="ts">
-import { onMounted, ref } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { Copy, Plus, Trash2 } from 'lucide-vue-next'
 import { api } from '../api'
 import { copyText } from '../composables/useClipboard'
 import { splitCommasOrSpaces } from '../composables/useListText'
 import { firstHost } from '../siteUrl'
+import { COMMON_ASN_PRESETS, COMMON_COUNTRY_CODES, COUNTRY_QUICK_GROUPS, countryLabel, parseASNToken } from '../geoPresets'
 import ListInput from './ListInput.vue'
 
 export interface PathRule {
@@ -97,20 +148,85 @@ export interface AccessFields {
   authOptional: boolean
   countryMode: string
   countries: string[] | null
+  asnMode?: string
+  asns?: number[] | null
   rules: PathRule[]
   shareLinks: ShareLink[]
 }
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 const props = withDefaults(defineProps<{ tls: boolean; port: number; ipLists?: { key: string; name: string }[] }>(), { ipLists: () => [] })
 const site = defineModel<AccessFields>('site', { required: true })
 const geoLoaded = ref(true)
+const asnLoaded = ref(true)
+
+const selectedCountries = computed({
+  get: () => (site.value.countries ?? []).map((c) => c.trim().toUpperCase()).filter(Boolean),
+  set: (vals: string[]) => {
+    const out: string[] = []
+    for (const v of vals) {
+      const code = v.trim().toUpperCase()
+      if (code && !out.includes(code)) {
+        out.push(code)
+      }
+    }
+    site.value.countries = out
+  },
+})
+
+const countryOptions = computed(() => {
+  const seen = new Set<string>(COMMON_COUNTRY_CODES)
+  for (const c of selectedCountries.value) {
+    seen.add(c)
+  }
+  return [...seen]
+})
+
+function applyCountryGroup(codes: string[]) {
+  const next = new Set(selectedCountries.value)
+  for (const c of codes) {
+    next.add(c)
+  }
+  selectedCountries.value = [...next]
+}
+
+const selectedASNs = computed({
+  get: () => (site.value.asns ?? []).map((n) => String(n)),
+  set: (vals: string[]) => {
+    const out: number[] = []
+    for (const v of vals) {
+      const n = parseASNToken(v)
+      if (n !== null && !out.includes(n)) {
+        out.push(n)
+      }
+    }
+    site.value.asns = out
+  },
+})
+
+const asnOptions = computed(() => {
+  const map = new Map<string, string>()
+  for (const p of COMMON_ASN_PRESETS) {
+    map.set(String(p.number), `AS${p.number} · ${p.org}`)
+  }
+  for (const s of selectedASNs.value) {
+    if (!map.has(s)) {
+      map.set(s, `AS${s}`)
+    }
+  }
+  return [...map.entries()].map(([value, label]) => ({ value, label }))
+})
 
 onMounted(async () => {
   try {
     geoLoaded.value = (await api.get<{ loaded: boolean }>('/api/webservice/geoip')).loaded
   } catch {
     geoLoaded.value = false
+  }
+  try {
+    asnLoaded.value = (await api.get<{ loaded: boolean }>('/api/webservice/geoip/asn')).loaded
+  } catch {
+    asnLoaded.value = false
   }
 })
 
@@ -169,5 +285,14 @@ function copyLink(l: ShareLink) {
 }
 .warn {
   color: var(--el-color-warning);
+}
+.preset-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--g-space-2);
+  align-items: center;
+}
+.w-full {
+  width: 100%;
 }
 </style>

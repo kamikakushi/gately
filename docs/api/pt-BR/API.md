@@ -601,6 +601,10 @@ Curingas: `*:read` significa somente leitura em todos os módulos; `*:write` ou 
 | POST | `/api/webservice/geoip/upload` | `webservice:write` | Enviar banco de dados GeoIP (campo multipart file, .mmdb) |
 | POST | `/api/webservice/geoip/download` | `webservice:write` | Baixar o banco de dados GeoIP (.mmdb) a partir de um endereço |
 | DELETE | `/api/webservice/geoip` | `webservice:write` | Remover banco de dados GeoIP |
+| GET | `/api/webservice/geoip/asn` | `webservice:read` | Status do banco de dados ASN |
+| POST | `/api/webservice/geoip/asn/upload` | `webservice:write` | Enviar banco de dados ASN (campo multipart file, .mmdb) |
+| POST | `/api/webservice/geoip/asn/download` | `webservice:write` | Baixar banco de dados ASN (.mmdb) de uma URL |
+| DELETE | `/api/webservice/geoip/asn` | `webservice:write` | Remover banco de dados ASN |
 
 ## Prevenção de intrusão
 
@@ -4207,6 +4211,8 @@ Curingas: `*:read` significa somente leitura em todos os módulos; `*:write` ou 
 | --- | --- |
 | `accessLog` | boolean |
 | `adminPass` | boolean |
+| `asnMode` | string |
+| `asns` | Array de integer |
 | `authOptional` | boolean |
 | `basicAuth` | boolean |
 | `cache` | `webservice.CacheConfig` |

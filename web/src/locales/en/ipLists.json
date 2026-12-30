@@ -22,5 +22,6 @@
   "statusPending": "Waiting",
   "refreshed": "Refreshed, {count} entries",
   "proxy": "Download proxy",
-  "proxyHelp": "Download through a proxy when the list URL (such as GitHub) is not directly reachable. Supports http://, https:// and socks5://."
+  "proxyHelp": "Download through a proxy when the list URL (such as GitHub) is not directly reachable. Supports http://, https:// and socks5://.",
+  "presets": "Presets:"
 }

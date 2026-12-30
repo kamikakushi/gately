@@ -601,6 +601,10 @@ Syntaxe générique : `*:read` désigne la lecture seule sur tous les modules, `
 | POST | `/api/webservice/geoip/upload` | `webservice:write` | Téléverser la base GeoIP (champ multipart file, .mmdb) |
 | POST | `/api/webservice/geoip/download` | `webservice:write` | Télécharger la base GeoIP (.mmdb) depuis une adresse |
 | DELETE | `/api/webservice/geoip` | `webservice:write` | Supprimer la base GeoIP |
+| GET | `/api/webservice/geoip/asn` | `webservice:read` | État de la base de données ASN |
+| POST | `/api/webservice/geoip/asn/upload` | `webservice:write` | Téléverser la base ASN (champ multipart file, .mmdb) |
+| POST | `/api/webservice/geoip/asn/download` | `webservice:write` | Télécharger la base ASN (.mmdb) depuis une URL |
+| DELETE | `/api/webservice/geoip/asn` | `webservice:write` | Supprimer la base ASN |
 
 ## Prévention d'intrusion
 
@@ -4207,6 +4211,8 @@ Syntaxe générique : `*:read` désigne la lecture seule sur tous les modules, `
 | --- | --- |
 | `accessLog` | boolean |
 | `adminPass` | boolean |
+| `asnMode` | string |
+| `asns` | Tableau de integer |
 | `authOptional` | boolean |
 | `basicAuth` | boolean |
 | `cache` | `webservice.CacheConfig` |

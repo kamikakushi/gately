@@ -601,6 +601,10 @@ curl -X POST -H "Authorization: Bearer gtl_xxxx" http://localhost:16680/api/ddns
 | POST | `/api/webservice/geoip/upload` | `webservice:write` | GeoIP データベースをアップロード（multipart フィールド file、.mmdb） |
 | POST | `/api/webservice/geoip/download` | `webservice:write` | URL から GeoIP データベース（.mmdb）をダウンロード |
 | DELETE | `/api/webservice/geoip` | `webservice:write` | GeoIP データベースを削除 |
+| GET | `/api/webservice/geoip/asn` | `webservice:read` | ASN データベースの状態 |
+| POST | `/api/webservice/geoip/asn/upload` | `webservice:write` | ASN データベースをアップロード（multipart フィールド file、.mmdb） |
+| POST | `/api/webservice/geoip/asn/download` | `webservice:write` | URL から ASN データベース（.mmdb）をダウンロード |
+| DELETE | `/api/webservice/geoip/asn` | `webservice:write` | ASN データベースを削除 |
 
 ## 侵入防御
 
@@ -4207,6 +4211,8 @@ curl -X POST -H "Authorization: Bearer gtl_xxxx" http://localhost:16680/api/ddns
 | --- | --- |
 | `accessLog` | boolean |
 | `adminPass` | boolean |
+| `asnMode` | string |
+| `asns` | 配列 of integer |
 | `authOptional` | boolean |
 | `basicAuth` | boolean |
 | `cache` | `webservice.CacheConfig` |

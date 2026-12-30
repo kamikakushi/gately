@@ -601,6 +601,10 @@ Comodines: `*:read` equivale a solo lectura en todos los módulos; `*:write` o `
 | POST | `/api/webservice/geoip/upload` | `webservice:write` | Subir la base de datos GeoIP (campo multipart file, .mmdb) |
 | POST | `/api/webservice/geoip/download` | `webservice:write` | Descargar la base de datos GeoIP (.mmdb) desde una dirección |
 | DELETE | `/api/webservice/geoip` | `webservice:write` | Quitar la base de datos GeoIP |
+| GET | `/api/webservice/geoip/asn` | `webservice:read` | Estado de la base de datos ASN |
+| POST | `/api/webservice/geoip/asn/upload` | `webservice:write` | Subir la base de datos ASN (campo multipart file, .mmdb) |
+| POST | `/api/webservice/geoip/asn/download` | `webservice:write` | Descargar la base de datos ASN (.mmdb) desde una URL |
+| DELETE | `/api/webservice/geoip/asn` | `webservice:write` | Eliminar base de datos ASN |
 
 ## Prevención de intrusiones
 
@@ -4207,6 +4211,8 @@ Comodines: `*:read` equivale a solo lectura en todos los módulos; `*:write` o `
 | --- | --- |
 | `accessLog` | boolean |
 | `adminPass` | boolean |
+| `asnMode` | string |
+| `asns` | Lista de integer |
 | `authOptional` | boolean |
 | `basicAuth` | boolean |
 | `cache` | `webservice.CacheConfig` |
