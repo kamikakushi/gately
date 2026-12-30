@@ -221,6 +221,7 @@ async function uploadAsn(opt: { file: File }) {
     const fd = new FormData()
     fd.append('file', opt.file, opt.file.name)
     asnGeo.value = await api.post<GeoInfo>('/api/webservice/geoip/asn/upload', fd)
+    resetIpGeo()
     ElMessage.success(t('accessSettings.asnImported'))
   } catch (e) {
     ElMessage.error((e as Error).message)
@@ -233,6 +234,7 @@ async function downloadAsn() {
   asnBusy.value = true
   try {
     asnGeo.value = await api.post<GeoInfo>('/api/webservice/geoip/asn/download', { url: asnGeoUrl.value, proxy: geoProxy.value.trim() })
+    resetIpGeo()
     ElMessage.success(t('accessSettings.asnDownloaded'))
   } catch (e) {
     ElMessage.error((e as Error).message)
@@ -244,6 +246,7 @@ async function downloadAsn() {
 async function removeAsnGeo() {
   try {
     asnGeo.value = await api.del<GeoInfo>('/api/webservice/geoip/asn')
+    resetIpGeo()
   } catch (e) {
     ElMessage.error((e as Error).message)
   }

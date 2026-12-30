@@ -4,6 +4,7 @@ import (
 	"io"
 	"log"
 	"net/http"
+	"net/http/httptest"
 	"net/netip"
 	"sync/atomic"
 	"testing"
@@ -137,5 +138,53 @@ func TestAccessLogDenyAndAdmin(t *testing.T) {
 	shown := logs.Query(0, 0, 0, &logbuf.Filter{Status: []logbuf.StatusRange{{Min: 100, Max: 599}}, Hide: []logbuf.FieldCond{{Key: logbuf.FieldDeny, Value: logbuf.DenyBan}, {Key: logbuf.FieldAdmin}}})
 	if len(all) != 7 || len(shown) != 4 {
 		t.Errorf("全部访问日志 %d 条（期望 7），隐藏封禁与后台请求后 %d 条（期望 4）", len(all), len(shown))
+	}
+}
+
+// TestAccessLogGeoFields 验证已加载 GeoIP/ASN 库时，公网请求的日志附加 country/asn/asnOrg 字段，内网地址留空省略。
+func TestAccessLogGeoFields(t *testing.T) {
+	testCountryDB(t)
+	loadTestASNDB(t)
+	logs := logbuf.New(10, log.New(io.Discard, "", 0))
+	h := &siteHandler{
+		site: Site{Name: "测试站"},
+		log:  logs.Logger("测试站"),
+	}
+	pub := httptest.NewRequest("GET", "https://demo.test/hello", nil)
+	pub.Host = "demo.test"
+	pub.RemoteAddr = "1.0.0.1:44321"
+	h.reqLog(pub).Infof("public")
+
+	lan := httptest.NewRequest("GET", "https://demo.test/local", nil)
+	lan.Host = "demo.test"
+	lan.RemoteAddr = "127.0.0.1:44322"
+	h.reqLog(lan).Infof("local")
+
+	got := logs.Query(0, 0, 0, nil)
+	if len(got) != 2 {
+		t.Fatalf("期望 2 条日志，实际 %d", len(got))
+	}
+	// Query 返回按新到旧或旧到新？按 message 匹配最稳
+	byMsg := map[string]logbuf.Fields{}
+	for _, e := range got {
+		byMsg[e.Message] = e.Fields
+	}
+	if f := byMsg["public"]; f[logbuf.FieldCountry] != "AU" || f[logbuf.FieldASN] != "" {
+		// 1.0.0.1 在 testCountryDB 中为 AU，在 loadTestASNDB 中未收录（仅收录 8.8.8.0/24、1.1.1.0/24）
+		t.Fatalf("1.0.0.1 字段不符: %+v", f)
+	}
+	pubASN := httptest.NewRequest("GET", "https://demo.test/asn", nil)
+	pubASN.Host = "demo.test"
+	pubASN.RemoteAddr = "8.8.8.8:44323"
+	h.reqLog(pubASN).Infof("google")
+	got = logs.Query(0, 0, 0, nil)
+	for _, e := range got {
+		byMsg[e.Message] = e.Fields
+	}
+	if f := byMsg["google"]; f[logbuf.FieldASN] != "AS15169" || f[logbuf.FieldASNOrg] != "GOOGLE" {
+		t.Fatalf("8.8.8.8 ASN 字段不符: %+v", f)
+	}
+	if f := byMsg["local"]; f[logbuf.FieldCountry] != "" || f[logbuf.FieldASN] != "" || f[logbuf.FieldASNOrg] != "" {
+		t.Fatalf("内网地址不应附加国家/ASN 字段: %+v", f)
 	}
 }
