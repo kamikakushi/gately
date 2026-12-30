@@ -116,9 +116,10 @@ type siteHandler struct {
 	uncached http.Handler
 	rewrites []compiledRewrite
 	metrics  *siteMetrics
-	// rules 为预编译的路径规则（最长前缀在前），countries 为国家过滤集合
+	// rules 为预编译的路径规则（最长前缀在前），countries 与 asns 为国家与 ASN 过滤集合
 	rules     []compiledRule
 	countries map[string]bool
+	asns      map[uint32]bool
 	// listener 为所属监听的 key，deflt 表示这是监听的默认站点（处理未匹配任何站点域名的请求），供路径探测上报
 	listener string
 	deflt    bool
@@ -254,6 +255,10 @@ func buildSiteHandlerShared(s Site, log *logbuf.Logger, auth *authenticator, waf
 	h.countries = map[string]bool{}
 	for _, c := range s.Countries {
 		h.countries[strings.ToUpper(c)] = true
+	}
+	h.asns = map[uint32]bool{}
+	for _, n := range s.ASNs {
+		h.asns[n] = true
 	}
 	if s.ForwardAuth.URL != "" {
 		h.fwd = newForwardAuther(s.ForwardAuth)
@@ -1367,6 +1372,13 @@ func (h *siteHandler) accessCheck(w http.ResponseWriter, r *http.Request) (relea
 	if !h.countryAllowed(client.Addr()) {
 		h.block(w, blockCountry)
 		h.reqLog(r).Warnf("拒绝 %s 访问 %s（国家过滤：%s）", client.Addr(), r.Host, geoip.Default.Country(client.Addr()))
+		h.deny(w)
+		return noop, false
+	}
+	if !h.asnAllowed(client.Addr()) {
+		h.block(w, blockCountry)
+		res := geoip.DefaultASN.Lookup(client.Addr())
+		h.reqLog(r).Warnf("拒绝 %s 访问 %s（ASN 过滤：AS%d %s）", client.Addr(), r.Host, res.Number, res.Org)
 		h.deny(w)
 		return noop, false
 	}
