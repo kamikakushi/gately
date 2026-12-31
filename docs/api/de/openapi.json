@@ -6870,6 +6870,12 @@
             },
             "type": "array"
           },
+          "logRequestHeaders": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
           "oauthCallbackBase": {
             "type": "string"
           },
@@ -10213,7 +10219,7 @@
             }
           },
           {
-            "description": "",
+            "description": "Exakte Übereinstimmung für strukturierte Felder im Format key:value (leerer Wert entspricht jedem nicht-leeren Feld); bis zu 8 Einträge wiederholbar, z. B. req.x-client-id:abc",
             "in": "query",
             "name": "field",
             "schema": {
@@ -10666,7 +10672,7 @@
             }
           },
           {
-            "description": "",
+            "description": "Exakte Übereinstimmung für strukturierte Felder im Format key:value (leerer Wert entspricht jedem nicht-leeren Feld); bis zu 8 Einträge wiederholbar, z. B. req.x-client-id:abc",
             "in": "query",
             "name": "field",
             "schema": {
@@ -12398,7 +12404,7 @@
             }
           },
           {
-            "description": "",
+            "description": "Exakte Übereinstimmung für strukturierte Felder im Format key:value (leerer Wert entspricht jedem nicht-leeren Feld); bis zu 8 Einträge wiederholbar, z. B. req.x-client-id:abc",
             "in": "query",
             "name": "field",
             "schema": {
@@ -12851,7 +12857,7 @@
             }
           },
           {
-            "description": "",
+            "description": "Exakte Übereinstimmung für strukturierte Felder im Format key:value (leerer Wert entspricht jedem nicht-leeren Feld); bis zu 8 Einträge wiederholbar, z. B. req.x-client-id:abc",
             "in": "query",
             "name": "field",
             "schema": {
@@ -14317,7 +14323,7 @@
             }
           },
           {
-            "description": "",
+            "description": "Exakte Übereinstimmung für strukturierte Felder im Format key:value (leerer Wert entspricht jedem nicht-leeren Feld); bis zu 8 Einträge wiederholbar, z. B. req.x-client-id:abc",
             "in": "query",
             "name": "field",
             "schema": {
@@ -14770,7 +14776,7 @@
             }
           },
           {
-            "description": "",
+            "description": "Exakte Übereinstimmung für strukturierte Felder im Format key:value (leerer Wert entspricht jedem nicht-leeren Feld); bis zu 8 Einträge wiederholbar, z. B. req.x-client-id:abc",
             "in": "query",
             "name": "field",
             "schema": {
@@ -16170,7 +16176,7 @@
             }
           },
           {
-            "description": "",
+            "description": "Exakte Übereinstimmung für strukturierte Felder im Format key:value (leerer Wert entspricht jedem nicht-leeren Feld); bis zu 8 Einträge wiederholbar, z. B. req.x-client-id:abc",
             "in": "query",
             "name": "field",
             "schema": {
@@ -16623,7 +16629,7 @@
             }
           },
           {
-            "description": "",
+            "description": "Exakte Übereinstimmung für strukturierte Felder im Format key:value (leerer Wert entspricht jedem nicht-leeren Feld); bis zu 8 Einträge wiederholbar, z. B. req.x-client-id:abc",
             "in": "query",
             "name": "field",
             "schema": {
@@ -21880,7 +21886,7 @@
             }
           },
           {
-            "description": "",
+            "description": "Exakte Übereinstimmung für strukturierte Felder im Format key:value (leerer Wert entspricht jedem nicht-leeren Feld); bis zu 8 Einträge wiederholbar, z. B. req.x-client-id:abc",
             "in": "query",
             "name": "field",
             "schema": {
@@ -22333,7 +22339,7 @@
             }
           },
           {
-            "description": "",
+            "description": "Exakte Übereinstimmung für strukturierte Felder im Format key:value (leerer Wert entspricht jedem nicht-leeren Feld); bis zu 8 Einträge wiederholbar, z. B. req.x-client-id:abc",
             "in": "query",
             "name": "field",
             "schema": {
@@ -24962,7 +24968,7 @@
             }
           },
           {
-            "description": "",
+            "description": "Exakte Übereinstimmung für strukturierte Felder im Format key:value (leerer Wert entspricht jedem nicht-leeren Feld); bis zu 8 Einträge wiederholbar, z. B. req.x-client-id:abc",
             "in": "query",
             "name": "field",
             "schema": {
@@ -25415,7 +25421,7 @@
             }
           },
           {
-            "description": "",
+            "description": "Exakte Übereinstimmung für strukturierte Felder im Format key:value (leerer Wert entspricht jedem nicht-leeren Feld); bis zu 8 Einträge wiederholbar, z. B. req.x-client-id:abc",
             "in": "query",
             "name": "field",
             "schema": {
@@ -27145,7 +27151,7 @@
             }
           },
           {
-            "description": "",
+            "description": "Exakte Übereinstimmung für strukturierte Felder im Format key:value (leerer Wert entspricht jedem nicht-leeren Feld); bis zu 8 Einträge wiederholbar, z. B. req.x-client-id:abc",
             "in": "query",
             "name": "field",
             "schema": {
@@ -27598,7 +27604,7 @@
             }
           },
           {
-            "description": "",
+            "description": "Exakte Übereinstimmung für strukturierte Felder im Format key:value (leerer Wert entspricht jedem nicht-leeren Feld); bis zu 8 Einträge wiederholbar, z. B. req.x-client-id:abc",
             "in": "query",
             "name": "field",
             "schema": {
@@ -29502,7 +29508,7 @@
             }
           },
           {
-            "description": "",
+            "description": "Exakte Übereinstimmung für strukturierte Felder im Format key:value (leerer Wert entspricht jedem nicht-leeren Feld); bis zu 8 Einträge wiederholbar, z. B. req.x-client-id:abc",
             "in": "query",
             "name": "field",
             "schema": {
@@ -29955,7 +29961,7 @@
             }
           },
           {
-            "description": "",
+            "description": "Exakte Übereinstimmung für strukturierte Felder im Format key:value (leerer Wert entspricht jedem nicht-leeren Feld); bis zu 8 Einträge wiederholbar, z. B. req.x-client-id:abc",
             "in": "query",
             "name": "field",
             "schema": {
@@ -32145,7 +32151,7 @@
             }
           },
           {
-            "description": "",
+            "description": "Exakte Übereinstimmung für strukturierte Felder im Format key:value (leerer Wert entspricht jedem nicht-leeren Feld); bis zu 8 Einträge wiederholbar, z. B. req.x-client-id:abc",
             "in": "query",
             "name": "field",
             "schema": {
@@ -32598,7 +32604,7 @@
             }
           },
           {
-            "description": "",
+            "description": "Exakte Übereinstimmung für strukturierte Felder im Format key:value (leerer Wert entspricht jedem nicht-leeren Feld); bis zu 8 Einträge wiederholbar, z. B. req.x-client-id:abc",
             "in": "query",
             "name": "field",
             "schema": {
@@ -34268,7 +34274,7 @@
             }
           },
           {
-            "description": "",
+            "description": "Exakte Übereinstimmung für strukturierte Felder im Format key:value (leerer Wert entspricht jedem nicht-leeren Feld); bis zu 8 Einträge wiederholbar, z. B. req.x-client-id:abc",
             "in": "query",
             "name": "field",
             "schema": {
@@ -34721,7 +34727,7 @@
             }
           },
           {
-            "description": "",
+            "description": "Exakte Übereinstimmung für strukturierte Felder im Format key:value (leerer Wert entspricht jedem nicht-leeren Feld); bis zu 8 Einträge wiederholbar, z. B. req.x-client-id:abc",
             "in": "query",
             "name": "field",
             "schema": {
@@ -36081,7 +36087,7 @@
             }
           },
           {
-            "description": "",
+            "description": "Exakte Übereinstimmung für strukturierte Felder im Format key:value (leerer Wert entspricht jedem nicht-leeren Feld); bis zu 8 Einträge wiederholbar, z. B. req.x-client-id:abc",
             "in": "query",
             "name": "field",
             "schema": {
@@ -36534,7 +36540,7 @@
             }
           },
           {
-            "description": "",
+            "description": "Exakte Übereinstimmung für strukturierte Felder im Format key:value (leerer Wert entspricht jedem nicht-leeren Feld); bis zu 8 Einträge wiederholbar, z. B. req.x-client-id:abc",
             "in": "query",
             "name": "field",
             "schema": {
@@ -37782,7 +37788,7 @@
             }
           },
           {
-            "description": "",
+            "description": "Exakte Übereinstimmung für strukturierte Felder im Format key:value (leerer Wert entspricht jedem nicht-leeren Feld); bis zu 8 Einträge wiederholbar, z. B. req.x-client-id:abc",
             "in": "query",
             "name": "field",
             "schema": {
@@ -38235,7 +38241,7 @@
             }
           },
           {
-            "description": "",
+            "description": "Exakte Übereinstimmung für strukturierte Felder im Format key:value (leerer Wert entspricht jedem nicht-leeren Feld); bis zu 8 Einträge wiederholbar, z. B. req.x-client-id:abc",
             "in": "query",
             "name": "field",
             "schema": {
@@ -40228,7 +40234,7 @@
             }
           },
           {
-            "description": "",
+            "description": "Exakte Übereinstimmung für strukturierte Felder im Format key:value (leerer Wert entspricht jedem nicht-leeren Feld); bis zu 8 Einträge wiederholbar, z. B. req.x-client-id:abc",
             "in": "query",
             "name": "field",
             "schema": {
@@ -40681,7 +40687,7 @@
             }
           },
           {
-            "description": "",
+            "description": "Exakte Übereinstimmung für strukturierte Felder im Format key:value (leerer Wert entspricht jedem nicht-leeren Feld); bis zu 8 Einträge wiederholbar, z. B. req.x-client-id:abc",
             "in": "query",
             "name": "field",
             "schema": {
@@ -41300,7 +41306,7 @@
             }
           },
           {
-            "description": "",
+            "description": "Exakte Übereinstimmung für strukturierte Felder im Format key:value (leerer Wert entspricht jedem nicht-leeren Feld); bis zu 8 Einträge wiederholbar, z. B. req.x-client-id:abc",
             "in": "query",
             "name": "field",
             "schema": {
@@ -41753,7 +41759,7 @@
             }
           },
           {
-            "description": "",
+            "description": "Exakte Übereinstimmung für strukturierte Felder im Format key:value (leerer Wert entspricht jedem nicht-leeren Feld); bis zu 8 Einträge wiederholbar, z. B. req.x-client-id:abc",
             "in": "query",
             "name": "field",
             "schema": {
@@ -43548,7 +43554,7 @@
             }
           },
           {
-            "description": "",
+            "description": "Exakte Übereinstimmung für strukturierte Felder im Format key:value (leerer Wert entspricht jedem nicht-leeren Feld); bis zu 8 Einträge wiederholbar, z. B. req.x-client-id:abc",
             "in": "query",
             "name": "field",
             "schema": {
@@ -44001,7 +44007,7 @@
             }
           },
           {
-            "description": "",
+            "description": "Exakte Übereinstimmung für strukturierte Felder im Format key:value (leerer Wert entspricht jedem nicht-leeren Feld); bis zu 8 Einträge wiederholbar, z. B. req.x-client-id:abc",
             "in": "query",
             "name": "field",
             "schema": {
@@ -45609,7 +45615,7 @@
             }
           },
           {
-            "description": "",
+            "description": "Exakte Übereinstimmung für strukturierte Felder im Format key:value (leerer Wert entspricht jedem nicht-leeren Feld); bis zu 8 Einträge wiederholbar, z. B. req.x-client-id:abc",
             "in": "query",
             "name": "field",
             "schema": {
@@ -46062,7 +46068,7 @@
             }
           },
           {
-            "description": "",
+            "description": "Exakte Übereinstimmung für strukturierte Felder im Format key:value (leerer Wert entspricht jedem nicht-leeren Feld); bis zu 8 Einträge wiederholbar, z. B. req.x-client-id:abc",
             "in": "query",
             "name": "field",
             "schema": {
@@ -46941,7 +46947,7 @@
             }
           },
           {
-            "description": "",
+            "description": "Exakte Übereinstimmung für strukturierte Felder im Format key:value (leerer Wert entspricht jedem nicht-leeren Feld); bis zu 8 Einträge wiederholbar, z. B. req.x-client-id:abc",
             "in": "query",
             "name": "field",
             "schema": {
@@ -47394,7 +47400,7 @@
             }
           },
           {
-            "description": "",
+            "description": "Exakte Übereinstimmung für strukturierte Felder im Format key:value (leerer Wert entspricht jedem nicht-leeren Feld); bis zu 8 Einträge wiederholbar, z. B. req.x-client-id:abc",
             "in": "query",
             "name": "field",
             "schema": {
@@ -48680,7 +48686,7 @@
             }
           },
           {
-            "description": "",
+            "description": "Exakte Übereinstimmung für strukturierte Felder im Format key:value (leerer Wert entspricht jedem nicht-leeren Feld); bis zu 8 Einträge wiederholbar, z. B. req.x-client-id:abc",
             "in": "query",
             "name": "field",
             "schema": {
@@ -49133,7 +49139,7 @@
             }
           },
           {
-            "description": "",
+            "description": "Exakte Übereinstimmung für strukturierte Felder im Format key:value (leerer Wert entspricht jedem nicht-leeren Feld); bis zu 8 Einträge wiederholbar, z. B. req.x-client-id:abc",
             "in": "query",
             "name": "field",
             "schema": {
@@ -50287,7 +50293,7 @@
             }
           },
           {
-            "description": "",
+            "description": "Exakte Übereinstimmung für strukturierte Felder im Format key:value (leerer Wert entspricht jedem nicht-leeren Feld); bis zu 8 Einträge wiederholbar, z. B. req.x-client-id:abc",
             "in": "query",
             "name": "field",
             "schema": {
@@ -50740,7 +50746,7 @@
             }
           },
           {
-            "description": "",
+            "description": "Exakte Übereinstimmung für strukturierte Felder im Format key:value (leerer Wert entspricht jedem nicht-leeren Feld); bis zu 8 Einträge wiederholbar, z. B. req.x-client-id:abc",
             "in": "query",
             "name": "field",
             "schema": {
@@ -52224,7 +52230,7 @@
             }
           },
           {
-            "description": "",
+            "description": "Exakte Übereinstimmung für strukturierte Felder im Format key:value (leerer Wert entspricht jedem nicht-leeren Feld); bis zu 8 Einträge wiederholbar, z. B. req.x-client-id:abc",
             "in": "query",
             "name": "field",
             "schema": {
@@ -52677,7 +52683,7 @@
             }
           },
           {
-            "description": "",
+            "description": "Exakte Übereinstimmung für strukturierte Felder im Format key:value (leerer Wert entspricht jedem nicht-leeren Feld); bis zu 8 Einträge wiederholbar, z. B. req.x-client-id:abc",
             "in": "query",
             "name": "field",
             "schema": {
@@ -54055,7 +54061,7 @@
             }
           },
           {
-            "description": "",
+            "description": "Exakte Übereinstimmung für strukturierte Felder im Format key:value (leerer Wert entspricht jedem nicht-leeren Feld); bis zu 8 Einträge wiederholbar, z. B. req.x-client-id:abc",
             "in": "query",
             "name": "field",
             "schema": {
@@ -54508,7 +54514,7 @@
             }
           },
           {
-            "description": "",
+            "description": "Exakte Übereinstimmung für strukturierte Felder im Format key:value (leerer Wert entspricht jedem nicht-leeren Feld); bis zu 8 Einträge wiederholbar, z. B. req.x-client-id:abc",
             "in": "query",
             "name": "field",
             "schema": {
@@ -56188,7 +56194,7 @@
             }
           },
           {
-            "description": "",
+            "description": "Exakte Übereinstimmung für strukturierte Felder im Format key:value (leerer Wert entspricht jedem nicht-leeren Feld); bis zu 8 Einträge wiederholbar, z. B. req.x-client-id:abc",
             "in": "query",
             "name": "field",
             "schema": {
@@ -56641,7 +56647,7 @@
             }
           },
           {
-            "description": "",
+            "description": "Exakte Übereinstimmung für strukturierte Felder im Format key:value (leerer Wert entspricht jedem nicht-leeren Feld); bis zu 8 Einträge wiederholbar, z. B. req.x-client-id:abc",
             "in": "query",
             "name": "field",
             "schema": {
@@ -57699,7 +57705,7 @@
             }
           },
           {
-            "description": "",
+            "description": "Exakte Übereinstimmung für strukturierte Felder im Format key:value (leerer Wert entspricht jedem nicht-leeren Feld); bis zu 8 Einträge wiederholbar, z. B. req.x-client-id:abc",
             "in": "query",
             "name": "field",
             "schema": {
@@ -58152,7 +58158,7 @@
             }
           },
           {
-            "description": "",
+            "description": "Exakte Übereinstimmung für strukturierte Felder im Format key:value (leerer Wert entspricht jedem nicht-leeren Feld); bis zu 8 Einträge wiederholbar, z. B. req.x-client-id:abc",
             "in": "query",
             "name": "field",
             "schema": {
@@ -59268,7 +59274,7 @@
             }
           },
           {
-            "description": "",
+            "description": "Exakte Übereinstimmung für strukturierte Felder im Format key:value (leerer Wert entspricht jedem nicht-leeren Feld); bis zu 8 Einträge wiederholbar, z. B. req.x-client-id:abc",
             "in": "query",
             "name": "field",
             "schema": {
@@ -59721,7 +59727,7 @@
             }
           },
           {
-            "description": "",
+            "description": "Exakte Übereinstimmung für strukturierte Felder im Format key:value (leerer Wert entspricht jedem nicht-leeren Feld); bis zu 8 Einträge wiederholbar, z. B. req.x-client-id:abc",
             "in": "query",
             "name": "field",
             "schema": {
@@ -64597,7 +64603,7 @@
             }
           },
           {
-            "description": "",
+            "description": "Exakte Übereinstimmung für strukturierte Felder im Format key:value (leerer Wert entspricht jedem nicht-leeren Feld); bis zu 8 Einträge wiederholbar, z. B. req.x-client-id:abc",
             "in": "query",
             "name": "field",
             "schema": {
@@ -65050,7 +65056,7 @@
             }
           },
           {
-            "description": "",
+            "description": "Exakte Übereinstimmung für strukturierte Felder im Format key:value (leerer Wert entspricht jedem nicht-leeren Feld); bis zu 8 Einträge wiederholbar, z. B. req.x-client-id:abc",
             "in": "query",
             "name": "field",
             "schema": {
@@ -66160,7 +66166,7 @@
             }
           },
           {
-            "description": "",
+            "description": "Exakte Übereinstimmung für strukturierte Felder im Format key:value (leerer Wert entspricht jedem nicht-leeren Feld); bis zu 8 Einträge wiederholbar, z. B. req.x-client-id:abc",
             "in": "query",
             "name": "field",
             "schema": {
@@ -66613,7 +66619,7 @@
             }
           },
           {
-            "description": "",
+            "description": "Exakte Übereinstimmung für strukturierte Felder im Format key:value (leerer Wert entspricht jedem nicht-leeren Feld); bis zu 8 Einträge wiederholbar, z. B. req.x-client-id:abc",
             "in": "query",
             "name": "field",
             "schema": {
@@ -69392,7 +69398,7 @@
             }
           },
           {
-            "description": "",
+            "description": "Exakte Übereinstimmung für strukturierte Felder im Format key:value (leerer Wert entspricht jedem nicht-leeren Feld); bis zu 8 Einträge wiederholbar, z. B. req.x-client-id:abc",
             "in": "query",
             "name": "field",
             "schema": {
@@ -69845,7 +69851,7 @@
             }
           },
           {
-            "description": "",
+            "description": "Exakte Übereinstimmung für strukturierte Felder im Format key:value (leerer Wert entspricht jedem nicht-leeren Feld); bis zu 8 Einträge wiederholbar, z. B. req.x-client-id:abc",
             "in": "query",
             "name": "field",
             "schema": {
@@ -70301,7 +70307,7 @@
             }
           },
           {
-            "description": "",
+            "description": "Exakte Übereinstimmung für strukturierte Felder im Format key:value (leerer Wert entspricht jedem nicht-leeren Feld); bis zu 8 Einträge wiederholbar, z. B. req.x-client-id:abc",
             "in": "query",
             "name": "field",
             "schema": {
@@ -70754,7 +70760,7 @@
             }
           },
           {
-            "description": "",
+            "description": "Exakte Übereinstimmung für strukturierte Felder im Format key:value (leerer Wert entspricht jedem nicht-leeren Feld); bis zu 8 Einträge wiederholbar, z. B. req.x-client-id:abc",
             "in": "query",
             "name": "field",
             "schema": {
@@ -74573,7 +74579,7 @@
             }
           },
           {
-            "description": "",
+            "description": "Exakte Übereinstimmung für strukturierte Felder im Format key:value (leerer Wert entspricht jedem nicht-leeren Feld); bis zu 8 Einträge wiederholbar, z. B. req.x-client-id:abc",
             "in": "query",
             "name": "field",
             "schema": {
@@ -75026,7 +75032,7 @@
             }
           },
           {
-            "description": "",
+            "description": "Exakte Übereinstimmung für strukturierte Felder im Format key:value (leerer Wert entspricht jedem nicht-leeren Feld); bis zu 8 Einträge wiederholbar, z. B. req.x-client-id:abc",
             "in": "query",
             "name": "field",
             "schema": {
@@ -80094,7 +80100,7 @@
             }
           },
           {
-            "description": "",
+            "description": "Exakte Übereinstimmung für strukturierte Felder im Format key:value (leerer Wert entspricht jedem nicht-leeren Feld); bis zu 8 Einträge wiederholbar, z. B. req.x-client-id:abc",
             "in": "query",
             "name": "field",
             "schema": {
@@ -80547,7 +80553,7 @@
             }
           },
           {
-            "description": "",
+            "description": "Exakte Übereinstimmung für strukturierte Felder im Format key:value (leerer Wert entspricht jedem nicht-leeren Feld); bis zu 8 Einträge wiederholbar, z. B. req.x-client-id:abc",
             "in": "query",
             "name": "field",
             "schema": {
@@ -83830,7 +83836,7 @@
             }
           },
           {
-            "description": "",
+            "description": "Exakte Übereinstimmung für strukturierte Felder im Format key:value (leerer Wert entspricht jedem nicht-leeren Feld); bis zu 8 Einträge wiederholbar, z. B. req.x-client-id:abc",
             "in": "query",
             "name": "field",
             "schema": {
@@ -84283,7 +84289,7 @@
             }
           },
           {
-            "description": "",
+            "description": "Exakte Übereinstimmung für strukturierte Felder im Format key:value (leerer Wert entspricht jedem nicht-leeren Feld); bis zu 8 Einträge wiederholbar, z. B. req.x-client-id:abc",
             "in": "query",
             "name": "field",
             "schema": {
@@ -86138,7 +86144,7 @@
             }
           },
           {
-            "description": "",
+            "description": "Exakte Übereinstimmung für strukturierte Felder im Format key:value (leerer Wert entspricht jedem nicht-leeren Feld); bis zu 8 Einträge wiederholbar, z. B. req.x-client-id:abc",
             "in": "query",
             "name": "field",
             "schema": {
@@ -86591,7 +86597,7 @@
             }
           },
           {
-            "description": "",
+            "description": "Exakte Übereinstimmung für strukturierte Felder im Format key:value (leerer Wert entspricht jedem nicht-leeren Feld); bis zu 8 Einträge wiederholbar, z. B. req.x-client-id:abc",
             "in": "query",
             "name": "field",
             "schema": {

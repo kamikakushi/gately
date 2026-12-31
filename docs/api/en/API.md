@@ -4229,6 +4229,7 @@ Wildcards: `*:read` means read-only access to all modules; `*:write` or `*` mean
 | `autoBanSeconds` | integer |
 | `enable` | boolean |
 | `lanCidrs` | Array of string |
+| `logRequestHeaders` | Array of string |
 | `oauthCallbackBase` | string |
 | `oauthProviders` | Array of `thirdauth.Provider` |
 | `oidc` | `webservice.OIDCSettings` |
